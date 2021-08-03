@@ -1,48 +1,22 @@
 #include <glad/glad.h>
 
 #include "OpenGLSampler3D.h"
+#include "GLEnumConversions.h"
 
 namespace Quanta
 {
-    static GLenum FilterModeToGLenum(FilterMode mode)
-    {
-        switch(mode)
-        {
-        case FilterMode::Linear: return GL_LINEAR;
-        case FilterMode::Nearest: return GL_NEAREST;
-        case FilterMode::NearestMipMapNearest: return GL_NEAREST_MIPMAP_NEAREST;
-        case FilterMode::LinearMipMapLinear: return GL_LINEAR_MIPMAP_LINEAR;
-        case FilterMode::NearestMipMapLinear: return GL_NEAREST_MIPMAP_LINEAR;
-        case FilterMode::LinearMipMapNearest: return GL_LINEAR_MIPMAP_NEAREST;
-        }
-
-        return 0;
-    }
-    
-    static GLenum WrapModeToGLenum(WrapMode mode)
-    {
-        switch(mode)
-        {
-        case WrapMode::Repeat: return GL_REPEAT;
-        case WrapMode::MirroredRepeat: return GL_MIRRORED_REPEAT;
-        case WrapMode::ClampToEdge: return GL_CLAMP_TO_EDGE;
-        case WrapMode::ClampToBorder: return GL_CLAMP_TO_BORDER;
-        }
-
-        return 0;
-    }
-
     OpenGLSampler3D::OpenGLSampler3D(const std::shared_ptr<Texture3D>& texture)
     {
         this->texture = texture;
 
         glCreateSamplers(1, &handle);
         
-        glSamplerParameteri(handle, GL_TEXTURE_MAG_FILTER, FilterModeToGLenum(magnifiaction));
+        glSamplerParameteri(handle, GL_TEXTURE_MAG_FILTER, FilterModeToGLenum(magnification));
         glSamplerParameteri(handle, GL_TEXTURE_MIN_FILTER, FilterModeToGLenum(minification));
 
         glSamplerParameteri(handle, GL_TEXTURE_WRAP_S, WrapModeToGLenum(wrapModeX));
         glSamplerParameteri(handle, GL_TEXTURE_WRAP_T, WrapModeToGLenum(wrapModeY));
+        glSamplerParameteri(handle, GL_TEXTURE_WRAP_R, WrapModeToGLenum(wrapModeZ));
     }
     
     OpenGLSampler3D::~OpenGLSampler3D()
@@ -57,14 +31,14 @@ namespace Quanta
 
     FilterMode OpenGLSampler3D::GetMagnification() const
     {
-        return magnifiaction;
+        return magnification;
     }
 
     void OpenGLSampler3D::SetMagnification(FilterMode value)
     {
-        if(magnifiaction == value) return;
+        if(magnification == value) return;
 
-        magnifiaction = value;
+        magnification = value;
 
         glSamplerParameteri(handle, GL_TEXTURE_MAG_FILTER, FilterModeToGLenum(value));
     }
@@ -101,7 +75,7 @@ namespace Quanta
     {
         return wrapModeY;
     }
-
+    
     void OpenGLSampler3D::SetWrapModeY(WrapMode value)
     {
         if(wrapModeY == value) return;

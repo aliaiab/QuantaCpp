@@ -31,7 +31,7 @@ namespace Quanta
     private: 
         std::shared_ptr<Texture3D> texture = nullptr;
         
-        FilterMode magnifiaction = FilterMode::Linear;
+        FilterMode magnification = FilterMode::Linear;
         FilterMode minification = FilterMode::Linear;
         
         WrapMode wrapModeX = WrapMode::Repeat;
